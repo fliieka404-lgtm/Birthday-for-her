@@ -1,0 +1,312 @@
+<!DOCTYPE html><html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Happy Birthday ❤️</title><style>
+
+body{
+  margin:0;
+  font-family:'Poppins',sans-serif;
+  height:100vh;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  text-align:center;
+  overflow:hidden;
+  color:white;
+  background: radial-gradient(circle at bottom,#1a0033,#000814 70%);
+}
+
+canvas{
+ position:fixed;
+ top:0;
+ left:0;
+ width:100%;
+ height:100%;
+ pointer-events:none;
+ z-index:2;
+}
+
+/* stars */
+.star{
+  position:absolute;
+  width:2px;
+  height:2px;
+  background:white;
+  opacity:0.8;
+  animation: twinkle 3s infinite alternate;
+}
+
+@keyframes twinkle{
+  from{opacity:0.2}
+  to{opacity:1}
+}
+
+.card{
+  background:rgba(255,255,255,0.08);
+  backdrop-filter:blur(12px);
+  padding:35px;
+  border-radius:25px;
+  width:90%;
+  max-width:420px;
+  box-shadow:0 10px 40px rgba(0,0,0,0.5);
+  z-index:5;
+}
+
+h1{
+  font-size:28px;
+  margin-bottom:10px;
+}
+
+#loveLetter{
+  font-size:16px;
+  line-height:1.6;
+  min-height:120px;
+  margin-top:20px;
+}
+
+input{
+  margin-top:15px;
+  padding:10px;
+  border-radius:20px;
+  border:none;
+  text-align:center;
+  font-size:15px;
+  width:70%;
+}
+
+button{
+  margin-top:15px;
+  padding:10px 24px;
+  border:none;
+  border-radius:30px;
+  background:#ff4b6e;
+  color:white;
+  font-size:15px;
+  cursor:pointer;
+  transition:0.3s;
+}
+
+button:hover{
+  transform:scale(1.08);
+}
+
+#error{
+  margin-top:10px;
+  color:#ffb3b3;
+}
+
+/* floating hearts */
+.heart{
+  position:absolute;
+  bottom:-20px;
+  color:#ff2e63;
+  animation:floatUp linear infinite;
+}
+
+@keyframes floatUp{
+  from{transform:translateY(0) scale(1);opacity:1}
+  to{transform:translateY(-110vh) scale(1.5);opacity:0}
+}
+
+/* heart explosion */
+.bigHeart{
+  position:fixed;
+  font-size:80px;
+  left:50%;
+  top:50%;
+  transform:translate(-50%,-50%) scale(0);
+  opacity:0;
+  animation: heartPop 1s forwards;
+  z-index:10;
+}
+
+@keyframes heartPop{
+  0%{transform:translate(-50%,-50%) scale(0);opacity:0}
+  50%{transform:translate(-50%,-50%) scale(1.4);opacity:1}
+  100%{transform:translate(-50%,-50%) scale(1);opacity:0}
+}
+
+</style></head><body><canvas id="particleCanvas"></canvas>
+
+<div class="card"><h1>Happy Birthday My Love 🎂❤️</h1><p id="instruction">Enter the secret password to read my love letter 💌</p><input type="password" id="password" placeholder="Enter password" /><br><button id="unlockBtn" onclick="checkPassword()">Unlock Love Letter</button>
+
+<p id="error"></p><p id="loveLetter"></p></div><script>
+
+const correctPassword = "iloveyou";
+
+const text = `My love, today is the day the most beautiful person in my world was born.
+
+Thank you for bringing happiness, laughter, and warmth into my life. Every moment with you is special, and every smile of yours makes my day brighter.
+
+I wish you endless happiness, success, and dreams that all come true. No matter what happens, I will always be here for you.
+
+Happy Birthday, my love. ❤️
+
+Forever yours,
+Rafli ❤️`;
+
+let index = 0;
+
+function checkPassword(){
+
+const input = document.getElementById("password").value;
+
+if(input === correctPassword){
+
+  document.getElementById("error").innerHTML="";
+
+  document.getElementById("password").style.display="none";
+  document.getElementById("unlockBtn").style.display="none";
+  document.getElementById("instruction").style.display="none";
+
+  heartExplosion();
+  drawLoveParticles();
+
+  setTimeout(startLetter,1200);
+
+}else{
+
+  document.getElementById("error").innerHTML="Wrong password 💔 Try again my love";
+
+}
+
+}
+
+function startLetter(){
+
+const target=document.getElementById("loveLetter");
+
+function type(){
+
+if(index<text.length){
+
+ target.innerHTML+=text.charAt(index);
+ index++;
+ setTimeout(type,35);
+
+}
+
+}
+
+type();
+
+}
+
+/* heart explosion */
+function heartExplosion(){
+
+const heart=document.createElement("div");
+heart.className="bigHeart";
+heart.innerHTML="❤️";
+
+document.body.appendChild(heart);
+
+setTimeout(()=>{heart.remove()},1000);
+
+}
+
+/* floating hearts */
+function createHeart(){
+
+const heart=document.createElement("div");
+heart.className="heart";
+heart.innerHTML="❤";
+
+heart.style.left=Math.random()*100+"vw";
+heart.style.fontSize=(Math.random()*20+10)+"px";
+heart.style.animationDuration=(Math.random()*3+4)+"s";
+
+document.body.appendChild(heart);
+
+setTimeout(()=>{heart.remove()},7000);
+
+}
+
+setInterval(createHeart,300);
+
+/* stars */
+function createStars(){
+
+for(let i=0;i<120;i++){
+
+const star=document.createElement("div");
+star.className="star";
+
+star.style.left=Math.random()*100+"vw";
+star.style.top=Math.random()*100+"vh";
+
+star.style.animationDuration=(Math.random()*3+2)+"s";
+
+ document.body.appendChild(star);
+
+}
+
+}
+
+createStars();
+
+/* PARTICLE TEXT */
+function drawLoveParticles(){
+
+const canvas=document.getElementById("particleCanvas");
+const ctx=canvas.getContext("2d");
+
+canvas.width=window.innerWidth;
+canvas.height=window.innerHeight;
+
+ctx.fillStyle="white";
+ctx.font="bold 80px Arial";
+ctx.textAlign="center";
+
+ctx.fillText("I LOVE YOU",canvas.width/2,canvas.height/2);
+
+const imageData=ctx.getImageData(0,0,canvas.width,canvas.height);
+
+ctx.clearRect(0,0,canvas.width,canvas.height);
+
+let particles=[];
+
+for(let y=0;y<imageData.height;y+=6){
+ for(let x=0;x<imageData.width;x+=6){
+
+  const index=(y*imageData.width+x)*4;
+
+  if(imageData.data[index+3]>128){
+
+   particles.push({
+    x:Math.random()*canvas.width,
+    y:Math.random()*canvas.height,
+    tx:x,
+    ty:y
+   });
+
+  }
+
+ }
+}
+
+function animate(){
+
+ ctx.clearRect(0,0,canvas.width,canvas.height);
+
+ particles.forEach(p=>{
+
+  p.x+=(p.tx-p.x)*0.05;
+  p.y+=(p.ty-p.y)*0.05;
+
+  ctx.fillStyle="#ff4b6e";
+  ctx.fillRect(p.x,p.y,2,2);
+
+ });
+
+ requestAnimationFrame(animate);
+
+}
+
+animate();
+
+}
+
+</script></body>
+</html>
